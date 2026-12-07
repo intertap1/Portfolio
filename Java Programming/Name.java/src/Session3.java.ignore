@@ -1,0 +1,184 @@
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Session3 {
+    public static void main(String[] args) {
+        //excercise7();
+        //excercise8();
+        //excercise9();
+        //excercise10();
+        //excercise11();
+        //excercise12();
+        //excercise13();
+        excercise14();
+    }
+    static void excercise7() {
+        Scanner intScanner = new Scanner(System.in);
+        System.out.println("Enter a number");
+        int sum = 0;
+        int count = 0;
+        int n = intScanner.nextInt();
+        if (n <= 0) {
+            System.out.println("Enter a number");
+            n = intScanner.nextInt();
+        }
+        while (count != n) {
+            sum += count;
+            count++;
+        }
+        sum += n;
+        IO.println(sum);
+    }
+    static void excercise8() {
+        Scanner intScanner = new Scanner(System.in);
+        System.out.println("Enter a number");
+        int n = intScanner.nextInt();
+        int count = 0;
+        while (n >= 0) {
+            System.out.println("Enter a number");
+            n = intScanner.nextInt();
+            count++;
+        }
+        IO.println(count);
+    }
+    static void excercise9() {
+        boolean palindrome = true;
+        Scanner intScanner = new Scanner(System.in);
+        System.out.println("Enter a number");
+        int n = intScanner.nextInt();
+        int[] values = new int[n];
+        for (int i = n-1; i >= 0; i--) {
+            values[i] = intScanner.nextInt();
+        }
+        for (int i = n-1; i >= 0; i--)
+
+        while (palindrome) {
+            if (values[i] == values[n-i]) {
+                continue;
+            } else {
+                palindrome = false;
+            }
+        }
+        IO.println(Arrays.toString(values) + palindrome);
+    }
+    static void excercise10() {
+        Scanner intScanner = new Scanner(System.in);
+        System.out.println("Enter a number");
+        int n = intScanner.nextInt();
+        int sum = 0;
+        for (int i = 1; i <= n; i++) {
+            int tempValue = intScanner.nextInt();
+            if (i % 2 == 1) {
+                sum += tempValue;
+            } else {
+                sum -= tempValue;
+            }
+        }
+        IO.println(sum);
+    }
+    static void excercise11() {
+        Scanner intScanner = new Scanner(System.in);
+
+        int[] values = new int[5];
+        for (int i = 0; i < 5; i++) {
+            System.out.println("Enter a number");
+            int n = intScanner.nextInt();
+            values[i] = n;
+        }
+        int max = values[0];
+        int min = values[0];
+        int sum = 0;
+        int passes = 0;
+        double average = 0;
+        for (int i = 0; i < 5; i++) {
+            if (values[i] > max) {
+                max = values[i];
+            }
+            if (values[i] < min) {
+                min = values[i];
+            }
+            sum += values[i];
+            if (i == 4) {
+                average = (double) sum / values.length;
+            }
+            if (values[i] >= 40) {
+                passes += 1;
+            }
+        }
+        IO.println("Average: " + average + " " + "Min: " + min + " " + "Max: " + max + " " + "Passes " + passes);
+    }
+    static void excercise12() {
+        Scanner intScanner = new Scanner(System.in);
+        System.out.println("Enter a number");
+        int n = intScanner.nextInt();
+        for (int i = 1; i <= n; i++) {
+            int stars = (2*i)-1;
+            int starSpace = (n-i);
+            String space = " ";
+            String finalSpace = "";
+            String star = "*";
+            String finalStar = "";
+            while (starSpace != 0) {
+                finalSpace = finalSpace.concat(space);
+                starSpace--;
+            }
+            while (stars != 0) {
+                finalStar = finalStar.concat(star);
+                stars--;
+            }
+            IO.println(finalSpace.concat(finalStar));
+        }
+    }
+    static void excercise13() {
+        boolean found = false;
+        String[] months = {"JANURARY","FEBURARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"};
+        Scanner stringScanner = new Scanner(System.in);
+        System.out.println("Enter a month");
+        String month = stringScanner.nextLine();
+        for (int i = 0; i < months.length-1; i++) {
+            if (month.toUpperCase().equals(months[i])) {
+                IO.println(months[i] + " " + i);
+                found = true;
+            }
+        }
+        if (!found) {
+            IO.println("Unknown month.");
+        }
+    }
+    static void excercise14() {
+        boolean[][] sets = new boolean[5][8];
+        int row = 0;
+        int seat = 0;
+        while (row != -1) {
+            Scanner intScanner = new Scanner(System.in);
+            System.out.println("Enter a Row");
+            row = intScanner.nextInt();
+            System.out.println("Enter a Seat");
+            seat = intScanner.nextInt();
+            if (row == -1 || seat == -1) {
+                break;
+            }
+            if (row == 0 || seat == 0) {
+                IO.println("Invalid seat/row");
+                continue;
+            }
+            if (!sets[row-1][seat-1]) {
+                sets[row-1][seat-1] = true;
+                IO.println("Seat: " + seat + " " + "In row: " + row + " " + "has been booked!");
+            }
+            else {
+                IO.println("This seat is already booked!");
+            }
+        }
+        for (boolean[] set : sets) {
+            for (int j = 0; j < sets.length; j++) {
+                if (set[j]) {
+                    IO.println("x" + " ");
+                } else {
+                    IO.println(". " + " ");
+                }
+                IO.println();
+            }
+        }
+    }
+}

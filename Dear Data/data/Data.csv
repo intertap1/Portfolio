@@ -358,7 +358,7 @@ match,order,attacker,defender,myKO
 67,4,Garchomp,Pelipper,TRUE
 68,1,Rillaboom,Gallade,TRUE
 68,2,Glaceon,Rillaboom,FALSE
-68,3,Galceon,Sneasler,FALSE
+68,3,Glaceon,Sneasler,FALSE
 68,4,N/A,Incineroar,FALSE
 68,5,Garchomp,Ninetales-Alola,TRUE
 68,6,Garchomp,Glimmora,TRUE

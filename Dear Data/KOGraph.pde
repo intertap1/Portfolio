@@ -1,34 +1,40 @@
 class KOGraph {
   int MatchesPerPage = 24;
   String battleInfo = "";
-  void drawData(KOEvent[] events, int page) {
-    background(90,84,84);
+  void drawData(KOEvent[] events, KOTotal[] totalEvents, int page,int stage) {
+    background(90, 84, 84);
     switch (page) {
-    case 1:
-    for (KOEvent event : events) {
-      event.drawGrid(event.match);
-      event.displayHeatMap(event.match);
+    case 0:
+    for (KOTotal totalEvent : totalEvents) {
+    totalEvent.displayButterflys(totalEvent.id,stage);
     }
     break;
-
-  case 2:
-  case 3:
-  case 4:
-  case 5:
-
-    int startMatch = (page - 2) * 25 + 1;
-    int endMatch = startMatch + 24;
-
-    for (KOEvent event : events) {
-      if (event.match >= startMatch && event.match <= endMatch) {
-        event.display();
+      case 1:
+      for (KOEvent event : events) {
+        event.drawGrid();
+        event.displayHeatMap(event.match);
       }
-    }
-    break;
-  }
+      break;
 
-  displayBattleInfo(battleInfo);
-}
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+
+      int startMatch = (page - 2) * 25 + 1;
+      int endMatch = startMatch + 24;
+
+      for (KOEvent event : events) {
+        if (event.match >= startMatch && event.match <= endMatch) {
+          event.display();
+        }
+      }
+      break;
+    }
+
+
+    displayBattleInfo(battleInfo);
+  }
   void setupGraph() {
     float bottom = height-40;
     float top = 40;
@@ -63,7 +69,7 @@ class KOGraph {
     fill(0);
     noStroke();
     textSize(15);
-    text(battleInfo, 40, 940);
+    text(battleInfo, 40, 960);
   }
   void getBattleInfo(int match, int order) {
     String text = "No KO found!";

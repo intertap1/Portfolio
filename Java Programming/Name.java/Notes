@@ -229,3 +229,413 @@ Excercise 12:
    number of days in that month. Use a switch with stacked cases, and a leap-year condition for
    February: divisible by 4 but not by 100, unless also divisible by 400. Test with 2/2024 → 29,
    2/2023 → 28, 2/1900 → 28, 2/2000 → 29, 4/2025 → 30, 13/2025 → "Invalid month"
+
+
+   Session 3:
+
+   Exercise 1 (arrays)
+   Write down exactly what each program prints. Remember that indices start at 0.
+   int[] a = {3, 6, 9, 12};
+   System.out.println(a[0] + a[a.length - 1]);
+   a[1] = a[3] - a[0];
+   System.out.println(a[1]);
+   System.out.println(a.length);
+   int[][] g = { {1, 2, 3},
+   {4, 5} };
+   System.out.println(g.length + " " + g[1].length);
+   System.out.println(g[0][2] + g[1][0]);
+   What happens if you add the line System.out.println(g[1][2]);? Why?
+
+   Answer:
+   15
+   9
+   4
+   3 2
+   7
+   You get a range error as g[1][2] does not exist in the array.
+
+   Exercise 2 (for loops)
+   For each loop header, list the values that i takes and count how many times the body runs.
+   Loop header                          Values of i         Passes
+   for (int i = 0; i < 5; i++)          0,1,2,3,4,5            6
+   for (int i = 0; i <= 5; i++)         0,1,2,3,4,5,6          7
+   for (int i = 10; i > 0; i -= 3)      10,7,4,1,-2            5
+   for (int i = 1; i <= 10; i += 4)     1,5,9,13               4
+   for (int i = 5; i < 5; i++)                                 0
+   A student loops over int[] marks with for (int i = 0; i <= marks.length; i++). What
+   happens on the last pass, and how do you fix it?
+Error as the length of marks is one greater then indicies for marks.
+
+Exercise 3 (while, do-while, break, continue)
+What does each program print?
+int x = 10;
+while (x > 0) {
+x -= 3;
+}
+System.out.println(x);
+int count = 0;
+do {
+count++;
+} while (count > 5);
+System.out.println(count);
+
+for (int k = 1; k <= 6; k++) {
+if (k == 5) break;
+if (k % 2 == 1) continue;
+System.out.print(k + " ");
+}
+
+In the second program, what would be printed if do-while were replaced by an ordinary while
+(count > 5) loop?
+
+Answer:
+-2
+5
+1 3
+The same would be printed but count would increment to 6
+
+Exercise 4 (tracing nested loops)
+What do the following lines of code do, knowing that array is an array of integers? Start with
+int[] array = {5, 1, 4, 2};.
+for (int i = 0; i < array.length; i++) {
+for (int j = 1; j < array.length - i; j++) {
+if (array[j - 1] > array[j]) {
+int tmp = array[j];
+array[j] = array[j - 1];
+array[j - 1] = tmp;
+}
+}
+}
+(a) Complete the trace table, writing one row each time the if test is checked. The first row is
+done for you.
+(b) In one sentence, what does this code do? Do you know the name of this algorithm?
+(c) Why does the inner loop stop at array.length - i rather than array.length?
+(d) How many times is the if test checked for an array of length 4? And for an array of length n?
+(e) Change one character so that the array ends up in the opposite order.
+i j array[j-1] > array[j] ?         array after this step
+0 1 5 > 1 → true, swap              1 5 4 2
+0 2 5 > 4 -> true, swap             1 4 5 2
+0 3 5 > 2 -> true, swap             1 4 2 5
+1 1 1 > 4 -> false, noswap          1 4 2 5
+1 2 4 > 2 -> false, noswap          1 2 4 5
+2 1 1 > 2 -> false, noswap          1 2 4 5
+
+It is a bubblesort, moves one number till it is in its correct position then repeats for all elements in the list
+array.length is always one greater then the indicies you are searching in an array
+6, n+2
+if (array[j-1] < array[j]) {
+
+Exercise 5 (choosing a loop)
+For each task, choose for, for-each, while or do-while, and give a one-line reason.
+Task                                       Loop             Why
+Print every name in a String[] names       for-each         Loops for every string in the array
+Print the numbers 1 to 100                  for             you can print out the value as the for loop runs, needing only one variable
+Add 5 bonus marks to every element of marks for-each        Loops for every element
+Show a menu until the user chooses Quit     while           runs till condition is met
+Double £100 until it passes £1,000          do-while        always runs till condition is met
+
+
+Exercise 6 (common mistakes)
+Each snippet compiles but is wrong. Say what actually happens, then fix it.
+// (a) print every number
+int[] nums = {4, 7, 1};
+for (int i = 0; i <= nums.length; i++) {
+System.out.println(nums[i]);
+}
+// (b) running total: should print 70, 135, 215
+int[] m = {70, 65, 80};
+for (int i = 0; i < m.length; i++) {
+int sum = 0;
+sum += m[i];
+System.out.println("Running total: " + sum);
+}
+// (c) average: should print 3.5
+int total = 7, count = 2;
+double avg = total / count;
+System.out.println(avg);
+// (d) should print Hello five times
+for (int i = 0; i < 5; i++); {
+System.out.println("Hello");
+}
+
+Answer:
+for (int i = 0; i <= nums.length; i++) { - Keeps going past the amount of nums in the array set i < nums.length
+int sum = 0; - should be outside the for loop as it resets the sum each time, outputs: 70,65,80
+int total = 7, count = 2; - total should be a float/double. output: 3
+for (int i = 0; i < 5; i++); - Semi colon present which ends the for loop output: "Hello"
+
+Session 4:
+
+Excercise 1:
+public static int mystery(int a, int b) { // Takes 2 integers as inputs
+
+        int result = a * 2 + b; // Creates a result (2a + b)
+
+        return result; // Returns it
+
+    }
+
+
+
+    public static void change(int x) { // Takes an input
+
+        x = 100; // Sets it to 100
+
+    }
+
+
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        System.out.println(mystery(n, 1)); // Returns 11
+
+        change(n); // Does nothing to n
+
+        System.out.println(n); // prints out 5
+
+        System.out.println(mystery(mystery(1, 1), 0)); // Returns 3 then Returns 6
+
+    }
+
+public class Session4 {
+
+
+
+    // TODO 1: return the Fahrenheit value of celsius.  F = C * 9 / 5 + 32
+
+    public static double celsiusToFahrenheit(double celsius) {
+
+        return (celsius * 9)/ 5+32;   // replace this line
+
+    }
+
+
+
+    // TODO 2: return true if celsius is 0 or below, otherwise false
+
+    public static boolean isFreezing(double celsius) {
+        if (celsius <= 0) {
+            return true;
+        }
+        else {
+        return false;   // replace this line
+}
+    }
+
+
+
+    // TODO 3: print one line in the format:  "20.0 C = 68.0 F (not freezing)"
+
+    //         Use the two methods above - do not repeat the formula here.
+    public static void printReport(double celsius) {
+        if (isFreezing(celsius)) {
+            IO.println(celsius + " C = " + celsiusToFahrenheit(celsius) + " F (freezing)");
+        }
+else {
+
+            IO.println(celsius + " C = " + celsiusToFahrenheit(celsius) + " F (not freezing)");
+        }
+    }
+
+
+
+    public static void main(String[] args) {
+
+        printReport(20);
+
+        printReport(-5);
+
+        printReport(100);
+
+    }
+
+}
+
+public class Session4 {
+
+
+
+    public static int factorial(int number) {
+
+        int fact = 1;
+
+        for (int i = 1; i <= number; i++) {
+
+            fact = fact * i;
+
+        }
+
+        return fact;
+
+    }
+
+
+
+    public static void main(String[] args) {
+
+        System.out.println("4! = " + factorial(4));   // should be 24
+
+        System.out.println("5! = " + factorial(5));   // should be 120
+
+    }
+
+}
+public class Session4 {
+
+
+
+    // TODO 1: return the average of all elements as a double
+
+    public static double average(int[] marks) {
+        int total = 0;
+        for (int i = 0; i < marks.length; i++) {
+            total += marks[i];
+        }
+        double average = (double) total / marks.length;
+        return average;
+
+    }
+
+
+
+    // TODO 2: return the largest element
+
+    public static int findMax(int[] marks) {
+        int max = 0;
+        for (int i = 0; i < marks.length; i++) {
+            if (marks[i] > max) {
+                max = marks[i];
+            }
+        }
+        return max;
+
+    }
+
+
+
+    // TODO 3: return how many elements are >= passMark
+
+    public static int countPasses(int[] marks, int passMark) {
+        int count = 0;
+        for (int i = 0; i < marks.length; i++) {
+             if (marks[i] >= passMark) {
+                 count++;
+             }
+        }
+        return count;
+
+    }
+
+
+
+    // TODO 4: add 'bonus' to every element (change the array itself)
+
+    public static void addBonus(int[] marks, int bonus) {
+        for (int i = 0; i < marks.length; i++) {
+            marks[i] += bonus;
+        }
+    }
+
+
+
+    public static void main(String[] args) {
+
+        int[] marks = {72, 45, 38, 90, 61};
+
+        System.out.println("Average: " + average(marks));
+
+        System.out.println("Highest: " + findMax(marks));
+
+        System.out.println("Passes:  " + countPasses(marks, 40));
+
+
+
+        addBonus(marks, 5);
+
+        System.out.println("After bonus, first mark = " + marks[0]);
+
+        System.out.println("Passes:  " + countPasses(marks, 40));
+
+
+
+        int score = 38;
+
+        addFive(score);
+
+        System.out.println("score = " + score);   // predict this first!
+
+    }
+
+
+
+    public static void addFive(int x) {
+
+        x = x + 5;
+
+    }
+
+}
+
+public class Session4 {
+
+
+
+    // Circle: PI * r * r   (use Math.PI)
+
+    public static double area(double radius) {
+
+        return Math.PI * radius * radius;
+
+    }
+
+
+
+    // TODO 1: overload area(...) for a rectangle (length, width)
+    public static double area(double length, double width) {
+        return length * width;
+    }
+
+
+    // TODO 2: overload area(...) for a triangle (base, height, boolean isTriangle)
+    public static double area(double base, double height, boolean isTriangle) {
+        if (isTriangle) {
+            return 0.5 * base * height;
+        }
+        return 0;
+    }
+    //         area = 0.5 * base * height
+
+
+
+    public static void main(String[] args) {
+
+        System.out.printf("Circle:    %.2f%n", area(2.0));
+
+        // TODO 3: uncomment once your overloads exist
+
+        System.out.printf("Rectangle: %.2f%n", area(3.0, 4.5));
+
+        System.out.printf("Triangle:  %.2f%n", area(6.0, 4.0, true));
+
+    }
+
+}
+
+public class BookShelf {
+
+    public static void main(String[] args) {
+
+        // TODO 5: create two Book objects, call describe() on each,
+        Book book1 = new Book("Java Basics","J. Smith",350);
+        Book book2 = new Book("Quick Guide","A. Khan",120);
+        book1.describe();
+        book2.describe();
+        //         then print whether each one is long.
+        IO.println("Is book 1 long?" + book1.isLong());
+        IO.println("Is book 2 long?" + book2.isLong());
+
+    }
+
+}

@@ -1,11 +1,11 @@
 int posX;
-
 class KOEvent {
   int match;
   int order;
   String attacker;
   String defender;
   boolean myKO;
+
 
   KOEvent (int m, int o, String a, String d, boolean allyKO) {
     match = m;
@@ -14,6 +14,8 @@ class KOEvent {
     defender = d;
     myKO = allyKO;
   }
+
+
   void display() {
     int pageMatch = match - ((dataPage-2)*25);
     int monGap = order * 90;
@@ -43,7 +45,8 @@ class KOEvent {
     fill(255);
     text(match, posX, 940);
   }
-  void displayHeatMap(int match) {
+  void displayHeatMap(int match) { // Displays Page 2
+    strokeWeight(2);
     float endY = map(calculateKOs(match), 0, 8, 840, 200);
     int endX = 40 + (width-80)/100 * (match - ((dataPage-1)*25));
     float startY = map(calculateKOs(match-1), 0, 8, 840, 200);
@@ -65,7 +68,7 @@ class KOEvent {
     float parts = 100.0;
     int gradient;
     for (int i = 0; i <= parts; i++) {
-      // If i is set to float in the "for" statement, axis mess up
+      // If i is set to float in the "for" statement, axis messes up
       float part1 = i / (float) parts;
       float part2 = (i+1) / (float) parts;
       // lerp() - Calculates a number between two numbers at a specific increment.
@@ -82,12 +85,12 @@ class KOEvent {
       // Gap of 18 on X, Gap of 77 on Y
     }
   }
-  void drawGrid(int m) {
+  void drawGrid() {
     for (int i = 0; i <= 8; i++) {
       float gridY = map(i, 0, 8, 840, 200);
       if (i <= 8) {
         stroke(255, 255, 255);
-        
+
         text(i, 20, gridY);
         stroke(255, 255, 255, 1f);
         line (40, gridY, 1880, gridY);
@@ -99,4 +102,5 @@ class KOEvent {
       text(i, (40 + ((width - 80) / 100.0) * i), 940);
     }
   }
+  
 }
